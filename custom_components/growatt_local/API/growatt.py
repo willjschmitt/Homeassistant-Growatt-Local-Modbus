@@ -2,6 +2,7 @@
 Python wrapper for getting data asynchronously from Growatt inverters
 via serial usb RS232 connection and modbus RTU protocol.
 """
+import asyncio
 import json
 import logging
 import os
@@ -141,16 +142,19 @@ class GrowattModbusBase:
 
     async def write_register(self, register, value, device_id) -> ModbusPDU:  
         payload = ModbusBaseClient.convert_to_registers(value, ModbusBaseClient.DATATYPE.INT16)
+        await asyncio.sleep(0.1)
         return await self.client.write_register(register, payload[0], device_id=device_id)
 
     async def read_holding_registers(self, start_address, count, device_id) -> dict[int, int]:
         data = await self.client.read_holding_registers(start_address, count=count, device_id=device_id)
         registers = {c: v for c, v in enumerate(data.registers, start_address)}
+        await asyncio.sleep(0.1)
         return registers
 
     async def read_input_registers(self, start_address, count, device_id) -> dict[int, int]:
         data = await self.client.read_input_registers(start_address, count=count, device_id=device_id)
         registers = {c: v for c, v in enumerate(data.registers, start_address)}
+        await asyncio.sleep(0.1)
         return registers
 
 
@@ -264,6 +268,8 @@ class GrowattDevice:
 
         self.device_id = unit
 
+        self._lock = asyncio.Lock()
+
     async def connect(self):
         await self.modbus.connect()
 
@@ -292,6 +298,10 @@ class GrowattDevice:
 
         returns a dictionary of register name and value
         """
+        async with self._lock:
+            return await self._update(keys)
+
+    async def _update(self, keys: RegisterKeys) -> dict[str, Any]:
         if len(keys) == 0:
             return {}
 
@@ -302,6 +312,9 @@ class GrowattDevice:
             key_sequences = self._input_cache[key_hash]
 
         results = {}
+
+        #if self.modbus.client.transport:
+        #self.modbus.client.transport.serial.reset_input_buffer()
 
         if key_sequences.holding:
             register_values = {}

@@ -109,6 +109,8 @@ def keys_sequences(keys: Iterable[int], maximum_length: int) -> set[tuple[int, i
     Creates the set of sequences based on the given keys.
     returns set containing tuples with start_key and length.
     """
+    # TODO(willjschmitt): Attempting to override sequence size to reduce transmission size.
+    maximum_length = 30
     sorted_keys = sorted(keys)
     indexes = split_sequence(sorted_keys, maximum_length)
 

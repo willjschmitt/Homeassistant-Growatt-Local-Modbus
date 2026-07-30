@@ -314,12 +314,12 @@ INPUT_REGISTERS_120: tuple[GrowattDeviceRegisters, ...] = (
     GrowattDeviceRegisters(
         name=ATTR_WARNING_CODE, register=110, value_type=int, length=2
     ),
-    GrowattDeviceRegisters(
-        name=ATTR_OUTPUT_REACTIVE_POWER, register=234, value_type=float, length=2,
-    ),
-    GrowattDeviceRegisters(
-        name=ATTR_OUTPUT_REACTIVE_ENERGY_TOTAL, register=236, value_type=float, length=2,
-    ),
+    #GrowattDeviceRegisters(
+    #    name=ATTR_OUTPUT_REACTIVE_POWER, register=234, value_type=float, length=2,
+    #),
+    #GrowattDeviceRegisters(
+    #    name=ATTR_OUTPUT_REACTIVE_ENERGY_TOTAL, register=236, value_type=float, length=2,
+    #),
 )
 
 INPUT_REGISTERS_120_TL_XH: tuple[GrowattDeviceRegisters, ...] = (

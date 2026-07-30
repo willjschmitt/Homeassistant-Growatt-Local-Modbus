@@ -70,6 +70,7 @@ async def async_setup_entry(
             entry.data[CONF_STOPBITS],
             entry.data[CONF_PARITY],
             entry.data[CONF_BYTESIZE],
+            timeout=0.5,
         )
     elif entry.data[CONF_LAYER] in (CONF_TCP, CONF_UDP):
         device_layer = GrowattNetwork(
@@ -259,6 +260,7 @@ class GrowattLocalCoordinator(DataUpdateCoordinator):
             return {"status": "Offline"}
 
         try:
+            _LOGGER.info("Updating Growatt")
             if self._counter >= self._max_counter or self._failed_update_count > 0:
                 self._counter = 0
                 data = await self.growatt_api.update(self.keys)
@@ -266,6 +268,7 @@ class GrowattLocalCoordinator(DataUpdateCoordinator):
                 self._counter += 1
                 data = await self.growatt_api.update(self.p_keys)
             self._failed_update_count = 0
+            _LOGGER.info("Updated Growatt with %s", data)
         except ConnectionException:
             if self._failed_update_count % 60 == 0:
                 _LOGGER.warning("Modbus connection got interupted retrying to reconnect", exc_info=True)
