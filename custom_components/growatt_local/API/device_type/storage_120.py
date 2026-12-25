@@ -11,6 +11,8 @@ from .base import (
     ATTR_INVERTER_MODEL,
     ATTR_MODBUS_VERSION,
     ATTR_SOC_PERCENTAGE,
+    ATTR_BMS_ERROR,
+    ATTR_BMS_CONSTANT_VOLTAGE,
     ATTR_DISCHARGE_POWER,
     ATTR_CHARGE_POWER,
     ATTR_POWER_TO_USER,
@@ -126,6 +128,12 @@ STORAGE_INPUT_REGISTERS_120: tuple[GrowattDeviceRegisters, ...] = (
     ),
     GrowattDeviceRegisters(
         name=ATTR_PAC_TO_GRID_TOTAL, register=1029, value_type=float, length=2,
+    ),
+    GrowattDeviceRegisters(
+        name=ATTR_BMS_ERROR, register=1085, value_type=int
+    ),
+    GrowattDeviceRegisters(
+        name=ATTR_BMS_CONSTANT_VOLTAGE, register=1097, value_type=float
     ),
 )
 

@@ -133,6 +133,8 @@ ATTR_DISCHARGE_ENERGY_TOTAL = "discharge_energy_total"  # kWh
 
 ATTR_CHARGE_ENERGY_TODAY = "charge_energy_today"  # kWh
 ATTR_CHARGE_ENERGY_TOTAL = "charge_energy_total"  # kWh
+ATTR_BMS_ERROR = "bms_error"  # bit flags
+ATTR_BMS_CONSTANT_VOLTAGE = "bms_constant_voltage"  # V
 
 # Attribute names for values in the input register for Offgrid inverter 
 ATTR_ACTIVE_POWER = "output_active_power"  # W
