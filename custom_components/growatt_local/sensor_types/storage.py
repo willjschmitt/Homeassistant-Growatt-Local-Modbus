@@ -8,6 +8,7 @@ from homeassistant.components.sensor import (
 from homeassistant.const import (
     UnitOfEnergy,
     UnitOfPower,
+    UnitOfElectricPotential,
     PERCENTAGE,
 )
 from .sensor_entity_description import GrowattSensorEntityDescription
@@ -16,6 +17,8 @@ from .switch_entity_description import GrowattSwitchEntityDescription
 from ..API.device_type.base import (
     ATTR_AC_CHARGE_ENABLED,
     ATTR_SOC_PERCENTAGE,
+    ATTR_BMS_ERROR,
+    ATTR_BMS_CONSTANT_VOLTAGE,
     ATTR_DISCHARGE_POWER,
     ATTR_CHARGE_POWER,
     ATTR_POWER_TO_USER,
@@ -44,6 +47,17 @@ STORAGE_SWITCH_TYPES: tuple[GrowattSwitchEntityDescription, ...] = (
 
 
 STORAGE_SENSOR_TYPES: tuple[GrowattSensorEntityDescription, ...] = (
+    GrowattSensorEntityDescription(
+        key=ATTR_BMS_ERROR,
+        name="BMS Error",
+    ),
+    GrowattSensorEntityDescription(
+        key=ATTR_BMS_CONSTANT_VOLTAGE,
+        name="BMS Constant Voltage",
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        device_class=SensorDeviceClass.VOLTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
     GrowattSensorEntityDescription(
         key=ATTR_SOC_PERCENTAGE,
         name="SOC",
